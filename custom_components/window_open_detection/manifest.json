@@ -1,0 +1,13 @@
+{
+  "domain": "window_open_detection",
+  "name": "Window Open Detection",
+  "codeowners": ["@rjaegers"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/rjaegers/ha-window-open-detection",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/rjaegers/ha-window-open-detection/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

@@ -1,0 +1,152 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Heating zone",
+        "description": "Select the climate entity of the heating zone, for example a Plugwise zone thermostat.",
+        "data": {
+          "climate_entity": "Climate entity",
+          "name": "Name"
+        }
+      },
+      "entities": {
+        "title": "Supporting sensors",
+        "description": "All sensors are optional. Suggestions are based on the area of {climate}. Heating control starts disabled: enable the 'Control heating' switch after tuning.",
+        "data": {
+          "temperature_entity": "Room temperature sensor",
+          "valve_entities": "Valve position sensors",
+          "outdoor_entity": "Outdoor temperature",
+          "solar_entity": "Solar radiation or illuminance sensor",
+          "notify_service": "Notify service"
+        },
+        "data_description": {
+          "temperature_entity": "Leave empty to use the current temperature of the climate entity. Avoid sensors mounted on the radiator, such as a Plugwise Tom.",
+          "valve_entities": "Valve opening in %, for example the Plugwise Tom 'Valve position' diagnostic sensor. The highest value is used.",
+          "outdoor_entity": "Temperature sensor or weather entity. Used to scale the detection threshold.",
+          "solar_entity": "Optional. Suppresses detection when strong sunshine suddenly disappears.",
+          "notify_service": "Optional, for example notify.mobile_app_phone. Mobile app notifications get 'Window closed' and 'Not a window' buttons."
+        }
+      }
+    },
+    "abort": {
+      "already_configured": "This climate entity is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Window open detection",
+        "data": {
+          "temperature_entity": "Room temperature sensor",
+          "valve_entities": "Valve position sensors",
+          "outdoor_entity": "Outdoor temperature",
+          "solar_entity": "Solar radiation or illuminance sensor",
+          "notify_service": "Notify service"
+        },
+        "data_description": {
+          "temperature_entity": "Leave empty to use the current temperature of the climate entity.",
+          "valve_entities": "Valve opening in %. The highest value is used.",
+          "outdoor_entity": "Temperature sensor or weather entity.",
+          "solar_entity": "Suppresses detection when strong sunshine suddenly disappears.",
+          "notify_service": "For example notify.mobile_app_phone."
+        },
+        "sections": {
+          "detection": {
+            "name": "Fast detection (temperature drop)",
+            "data": {
+              "slope_window": "Slope window",
+              "fast_min_rate": "Minimum drop rate",
+              "fast_dt_factor": "Drop rate factor per °C indoor/outdoor difference",
+              "min_delta_t": "Minimum indoor/outdoor difference",
+              "confirm": "Confirmation time",
+              "blanking": "Ignore period after valve closing or setpoint decrease",
+              "valve_drop": "Valve closing that starts the ignore period",
+              "solar_min": "Solar level considered strong sunshine",
+              "solar_drop_ratio": "Solar drop ratio that starts the ignore period",
+              "stale_after": "Treat room temperature as stale after"
+            },
+            "data_description": {
+              "fast_min_rate": "A window is detected when the temperature falls faster than max(minimum drop rate, factor × indoor/outdoor difference).",
+              "min_delta_t": "No detection when it is this much warmer, or less, indoors than outdoors.",
+              "solar_min": "Set to 0 to disable sunshine handling."
+            }
+          },
+          "slow_detection": {
+            "name": "Slow detection (heating ineffective)",
+            "data": {
+              "slow_enabled": "Enabled",
+              "slow_valve_threshold": "Valve opening considered high demand",
+              "slow_duration": "Duration",
+              "slow_setpoint_gap": "Minimum distance below setpoint",
+              "slow_min_rise": "Minimum temperature rise",
+              "slow_controls": "Lower heating on slow detection"
+            },
+            "data_description": {
+              "slow_valve_threshold": "Without valve sensors the climate 'heating' action is used.",
+              "slow_controls": "When off, slow detection only notifies."
+            }
+          },
+          "override": {
+            "name": "Lowering and restoring heating",
+            "data": {
+              "override_method": "Method",
+              "override_temperature": "Lowered setpoint",
+              "override_preset": "Preset",
+              "restore_schedule": "Resume schedule when it was active",
+              "external_change_grace": "Ignore climate changes after lowering for"
+            },
+            "data_description": {
+              "override_preset": "Used with the preset method, for example no_frost on Plugwise. Zones without an active preset get the lowered setpoint instead.",
+              "restore_schedule": "When the climate left auto because of the lowered setpoint, auto is selected again. If the lowered value is still active afterwards, the saved value is restored."
+            }
+          },
+          "ending": {
+            "name": "Ending an episode",
+            "data": {
+              "rebound_rate": "Temperature rise that indicates a closed window",
+              "rebound_duration": "Rise duration",
+              "max_duration": "Maximum duration",
+              "max_cycles": "Timeouts before pausing control",
+              "cooldown": "Cooldown",
+              "false_positive_cooldown": "Cooldown after 'Not a window'",
+              "lockout": "Control pause after repeated timeouts"
+            }
+          }
+        }
+      }
+    }
+  },
+  "selector": {
+    "override_method": {
+      "options": {
+        "temperature": "Lower the setpoint",
+        "preset": "Select a preset"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "window_open": { "name": "Window open" },
+      "heating_ineffective": { "name": "Heating ineffective" }
+    },
+    "button": {
+      "window_closed": { "name": "Window closed" },
+      "not_a_window": { "name": "Not a window" }
+    },
+    "sensor": {
+      "temperature_slope": { "name": "Temperature slope" },
+      "status": {
+        "name": "Status",
+        "state": {
+          "idle": "Idle",
+          "detected": "Detected",
+          "override": "Heating lowered",
+          "cooldown": "Cooldown"
+        }
+      }
+    },
+    "switch": {
+      "control": { "name": "Control heating" }
+    }
+  }
+}
